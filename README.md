@@ -1,0 +1,1 @@
+This project builds a Fantasy MMA platform that automatically collects and cleans fighter and fight stats from trusted sources, stores them in a structured database, and uses that data to power a fast, AI-assisted mobile app with search, profiles, event calendars, and personalized notifications.
