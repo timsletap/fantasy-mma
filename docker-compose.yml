@@ -1,0 +1,132 @@
+version: '3.8'
+
+services:
+  db:
+    image: postgres:15-alpine
+    container_name: mma-fantasy-db
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-mma_user}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-mma_password}
+      POSTGRES_DB: ${POSTGRES_DB:-mma_fantasy}
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-mma_user}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - mma-network
+
+  redis:
+    image: redis:7-alpine
+    container_name: mma-fantasy-redis
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - mma-network
+
+  api:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile.api
+    container_name: mma-fantasy-api
+    environment:
+      - DATABASE_URL=postgresql://${POSTGRES_USER:-mma_user}:${POSTGRES_PASSWORD:-mma_password}@db:5432/${POSTGRES_DB:-mma_fantasy}
+      - REDIS_URL=redis://redis:6379/0
+      - ENVIRONMENT=${ENVIRONMENT:-production}
+    ports:
+      - "8000:8000"
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    volumes:
+      - ./src:/app/src
+    networks:
+      - mma-network
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: mma-fantasy-frontend
+    environment:
+      - VITE_API_URL=http://api:8000
+    ports:
+      - "3000:3000"
+    depends_on:
+      - api
+    networks:
+      - mma-network
+
+  scraper:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile.scraper
+    container_name: mma-fantasy-scraper
+    environment:
+      - DATABASE_URL=postgresql://${POSTGRES_USER:-mma_user}:${POSTGRES_PASSWORD:-mma_password}@db:5432/${POSTGRES_DB:-mma_fantasy}
+      - REDIS_URL=redis://redis:6379/0
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      celery:
+        condition: service_started
+    networks:
+      - mma-network
+
+  celery:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile.scraper
+    container_name: mma-fantasy-celery
+    command: celery -A src.orchestrator.tasks worker --loglevel=info --concurrency=2
+    environment:
+      - DATABASE_URL=postgresql://${POSTGRES_USER:-mma_user}:${POSTGRES_PASSWORD:-mma_password}@db:5432/${POSTGRES_DB:-mma_fantasy}
+      - REDIS_URL=redis://redis:6379/0
+    depends_on:
+      redis:
+        condition: service_healthy
+    volumes:
+      - ./src:/app/src
+    networks:
+      - mma-network
+
+  celery-beat:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile.scraper
+    container_name: mma-fantasy-celery-beat
+    command: celery -A src.orchestrator.tasks beat --loglevel=info
+    environment:
+      - DATABASE_URL=postgresql://${POSTGRES_USER:-mma_user}:${POSTGRES_PASSWORD:-mma_password}@db:5432/${POSTGRES_DB:-mma_fantasy}
+      - REDIS_URL=redis://redis:6379/0
+    depends_on:
+      redis:
+        condition: service_healthy
+    volumes:
+      - ./src:/app/src
+    networks:
+      - mma-network
+
+volumes:
+  postgres_data:
+  redis_data:
+
+networks:
+  mma-network:
+    driver: bridge
+

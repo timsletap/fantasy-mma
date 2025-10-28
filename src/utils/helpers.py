@@ -1,46 +1,66 @@
-import requests
 import time
 import random
 from bs4 import BeautifulSoup
 from typing import Optional
+from src.utils.http_client import ResilientHTTPClient, CircuitBreakerOpen
+from src.utils.logger import get_logger
+from config.settings import settings
+
+logger = get_logger()
+
 
 class HTTPHelper:
+    """
+    Enhanced HTTP helper with resilient client and circuit breakers
+    """
     def __init__(self, delay_range=(1.5, 3.0)):
         self.delay_range = delay_range
-        self.session = requests.Session()
-        self.session.headers.update({
-            'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/91.0.4472.124 Safari/537.36'
-        })
+        self.client = ResilientHTTPClient(
+            max_retries=settings.MAX_RETRIES,
+            timeout=settings.SCRAPE_TIMEOUT,
+            circuit_breaker_threshold=5
+        )
     
     def get_soup(self, url: str) -> Optional[BeautifulSoup]:
-        """Get BeautifulSoup object from URL with rate limiting"""
+        """Get BeautifulSoup object from URL with rate limiting and circuit breakers"""
         try:
             # Random delay to be respectful
             delay = random.uniform(*self.delay_range)
             time.sleep(delay)
             
-            response = self.session.get(url, timeout=10)
-            response.raise_for_status()
+            content = self.client.get(url)
             
-            return BeautifulSoup(response.content, 'html.parser')
+            if content:
+                return BeautifulSoup(content, 'html.parser')
             
-        except requests.RequestException as e:
-            print(f"Error fetching {url}: {e}")
+            return None
+            
+        except CircuitBreakerOpen as e:
+            logger.error(f"Circuit breaker OPEN for {url}: {e}")
+            return None
+        except Exception as e:
+            logger.error(f"Error fetching {url}: {e}")
             return None
     
     def get_json(self, url: str) -> Optional[dict]:
-        """Get JSON from API endpoint"""
+        """Get JSON from API endpoint with circuit breakers"""
+        import json
         try:
             delay = random.uniform(*self.delay_range) 
             time.sleep(delay)
             
-            response = self.session.get(url, timeout=10)
-            response.raise_for_status()
+            content = self.client.get(url)
             
-            return response.json()
+            if content:
+                return json.loads(content)
             
-        except requests.RequestException as e:
-            print(f"Error fetching {url}: {e}")
+            return None
+            
+        except CircuitBreakerOpen as e:
+            logger.error(f"Circuit breaker OPEN for {url}: {e}")
+            return None
+        except Exception as e:
+            logger.error(f"Error fetching JSON from {url}: {e}")
             return None
 
 def clean_text(text: str) -> str:

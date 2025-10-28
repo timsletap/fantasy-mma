@@ -1,0 +1,92 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  font-family: 'Inter', system-ui, sans-serif;
+  line-height: 1.5;
+  font-weight: 400;
+  
+  color-scheme: dark;
+  
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  margin: 0;
+  background-color: #0D0D0D;
+  color: #FFFFFF;
+  min-height: 100vh;
+}
+
+@layer utilities {
+  .text-gradient {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-mma-red to-mma-redLight;
+  }
+  
+  .border-gradient {
+    @apply border-2 border-transparent bg-gradient-to-r from-mma-red to-mma-redLight bg-clip-border;
+  }
+  
+  .glow {
+    box-shadow: 0 0 20px rgba(215, 25, 33, 0.5);
+  }
+  
+  .glow-sm {
+    box-shadow: 0 0 10px rgba(215, 25, 33, 0.3);
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #1A1A1A;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #D71921;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #FF2E37;
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.fade-in {
+  animation: fadeIn 0.5s ease-out;
+}
+
+/* MMA Octagon background pattern */
+.octagon-bg {
+  background-image: 
+    repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(215, 25, 33, 0.03) 2px, rgba(215, 25, 33, 0.03) 4px),
+    repeating-linear-gradient(90deg, transparent, transparent 2px, rgba(215, 25, 33, 0.03) 2px, rgba(215, 25, 33, 0.03) 4px);
+}
+
