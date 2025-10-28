@@ -151,7 +151,7 @@ jobs:
             type=sha,prefix={{branch}}-
       
       - name: Build and push API image
-        uses: docker/build-push-action@v5
+        uses: docker/build-push-action@v6
         with:
           context: .
           file: ./docker/Dockerfile.api
@@ -162,7 +162,7 @@ jobs:
           cache-to: type=gha,mode=max
       
       - name: Build and push Scraper image
-        uses: docker/build-push-action@v5
+        uses: docker/build-push-action@v6
         with:
           context: .
           file: ./docker/Dockerfile.scraper
