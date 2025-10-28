@@ -48,16 +48,19 @@ async def readiness_check(db: Session = get_db):
     except Exception as e:
         checks["database_error"] = str(e)
     
-    # Check Redis
+    # Check Redis (optional)
     try:
         redis_client = await get_redis_client()
-        await redis_client.ping()
-        checks["redis"] = True
+        if redis_client:
+            await redis_client.ping()
+            checks["redis"] = True
+        else:
+            checks["redis"] = None  # Not configured
     except Exception as e:
         checks["redis_error"] = str(e)
     
-    # Determine overall status
-    all_healthy = checks["database"] and checks["redis"]
+    # Determine overall status (database is required, Redis is optional)
+    all_healthy = checks["database"]
     
     status_code = status.HTTP_200_OK if all_healthy else status.HTTP_503_SERVICE_UNAVAILABLE
     checks["status"] = "ready" if all_healthy else "unhealthy"

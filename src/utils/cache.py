@@ -39,6 +39,11 @@ class CacheService:
         """Get value from cache"""
         try:
             redis = await get_redis_client()
+            
+            # No Redis available - return None (no caching)
+            if redis is None:
+                return None
+            
             value = await redis.get(key)
             
             if value:
@@ -61,6 +66,11 @@ class CacheService:
         """Set value in cache with optional TTL"""
         try:
             redis = await get_redis_client()
+            
+            # No Redis available - gracefully degrade
+            if redis is None:
+                return False
+            
             serialized = json.dumps(value)
             
             if ttl:

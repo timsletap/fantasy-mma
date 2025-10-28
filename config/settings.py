@@ -14,14 +14,14 @@ class Settings(BaseSettings):
     DEBUG: bool = False
     ENVIRONMENT: str = "production"
     
-    # Database
-    DATABASE_URL: str
-    DB_POOL_SIZE: int = 20
-    DB_MAX_OVERFLOW: int = 10
+    # Database (SQLite for local development)
+    DATABASE_URL: str = "sqlite:///./mma_fantasy.db"
+    DB_POOL_SIZE: int = 5
+    DB_MAX_OVERFLOW: int = 0
     DB_POOL_TIMEOUT: int = 30
     
-    # Redis
-    REDIS_URL: str
+    # Redis (Optional for local dev)
+    REDIS_URL: Optional[str] = None
     REDIS_CACHE_TTL: int = 3600
     
     # Scraping

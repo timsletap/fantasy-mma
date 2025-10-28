@@ -8,16 +8,24 @@ from typing import Optional
 _redis_client: Optional[redis.Redis] = None
 
 
-async def get_redis_client() -> redis.Redis:
-    """Get or create Redis client singleton"""
+async def get_redis_client() -> Optional[redis.Redis]:
+    """Get or create Redis client singleton (optional for local dev)"""
     global _redis_client
     
+    if not settings.REDIS_URL:
+        # Redis not configured, return None
+        return None
+    
     if _redis_client is None:
-        _redis_client = redis.from_url(
-            settings.REDIS_URL,
-            encoding="utf-8",
-            decode_responses=True
-        )
+        try:
+            _redis_client = redis.from_url(
+                settings.REDIS_URL,
+                encoding="utf-8",
+                decode_responses=True
+            )
+        except Exception:
+            # Redis unavailable, return None
+            return None
     
     return _redis_client
 

@@ -11,63 +11,65 @@ A robust, scalable data extraction and API system that collects MMA fighter stat
 - **Caching**: Redis caching layer for performance
 - **Monitoring**: Health checks, logging, and metrics
 
-## 📋 Quick Start
+## ⚡ Quick Start (No Docker Required!)
 
 ### Prerequisites
 
-- Python 3.11+
-- Docker & Docker Compose
-- PostgreSQL 15+ (via Docker)
-- Redis 7+ (via Docker)
+- Python 3.11+ (that's it!)
 
-### Installation
+### Super Quick Start
 
-1. **Clone the repository**
-   ```bash
-   git clone <repository-url>
-   cd fantasy-mma
-   ```
+#### Windows:
+```powershell
+python -m venv .venv
+.\start.bat
+```
 
-2. **Create environment file**
-   ```bash
-   cp .env.example .env
-   # Edit .env with your configuration
-   ```
+#### Mac/Linux:
+```bash
+python3 -m venv .venv
+chmod +x start.sh
+./start.sh
+```
 
-3. **Start infrastructure**
-   ```bash
-   docker-compose up -d db redis
-   ```
+That's it! Visit http://localhost:8000/docs
 
-4. **Set up Python environment**
+### Manual Setup (Alternative)
+
+1. **Create virtual environment**
    ```bash
    python -m venv .venv
-   source .venv/bin/activate  # On Windows: .venv\Scripts\activate
+   .venv\Scripts\activate  # Windows
+   # OR
+   source .venv/bin/activate  # Mac/Linux
+   ```
+
+2. **Install dependencies**
+   ```bash
    pip install -r requirements.txt
    ```
 
-5. **Run database migrations**
+3. **Setup database**
    ```bash
-   alembic upgrade head
+   python setup_db.py
    ```
 
-6. **Start the application**
+4. **Start the API**
    ```bash
-   # Start API server
-   uvicorn src.api.main:app --reload
-   
-   # In separate terminals:
-   # Celery worker
-   celery -A src.orchestrator.tasks worker --loglevel=info
-   
-   # Celery beat (scheduler)
-   celery -A src.orchestrator.tasks beat --loglevel=info
+   python run.py
    ```
 
-7. **Access the API**
-   - API: http://localhost:8000
+5. **Access the API**
    - API Docs: http://localhost:8000/docs
-   - Health Check: http://localhost:8000/health
+   - Health: http://localhost:8000/health
+
+### (Optional) Add Sample Data
+
+```bash
+python src/main.py  # Scrapes sample MMA data
+```
+
+For more details, see [QUICK_START.md](QUICK_START.md)
 
 ## 🏗️ Project Structure
 
