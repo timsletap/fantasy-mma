@@ -1,1 +1,23 @@
-[]
+[
+  {
+    "event_id": "ufc-310-pantoja-vs-asakura",
+    "event_name": "UFC 310: Pantoja vs. Asakura",
+    "event_date": "2024-12-07",
+    "location": "Las Vegas, Nevada, USA",
+    "promotion": "UFC"
+  },
+  {
+    "event_id": "ufc-309-jones-vs-miocic",
+    "event_name": "UFC 309: Jones vs. Miocic",
+    "event_date": "2024-11-16",
+    "location": "New York, New York, USA",
+    "promotion": "UFC"
+  },
+  {
+    "event_id": "ufc-308-topuria-vs-holloway",
+    "event_name": "UFC 308: Topuria vs. Holloway",
+    "event_date": "2024-10-26",
+    "location": "Abu Dhabi, United Arab Emirates",
+    "promotion": "UFC"
+  }
+]

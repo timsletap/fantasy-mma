@@ -1,7 +1,7 @@
 """
 Health check endpoints for monitoring
 """
-from fastapi import APIRouter, status
+from fastapi import APIRouter, status, Depends
 from sqlalchemy import text
 from sqlalchemy.orm import Session
 from datetime import datetime
@@ -15,7 +15,7 @@ router = APIRouter()
 async def health_check():
     """
     Basic health check - API is running
-    
+
     Returns:
     - 200 OK if service is up
     """
@@ -27,7 +27,7 @@ async def health_check():
 
 
 @router.get("/health/ready")
-async def readiness_check(db: Session = get_db):
+async def readiness_check(db: Session = Depends(get_db)):
     """
     Readiness check - all dependencies available
     

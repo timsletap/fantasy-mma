@@ -1,1 +1,32 @@
-[]
+[
+  {
+    "fight_id": "ufc-310-pantoja-vs-asakura_0",
+    "event_id": "ufc-310-pantoja-vs-asakura",
+    "fighter_a_id": "alexandre-pantoja-000001",
+    "fighter_b_id": "kai-asakura-000002",
+    "winner_id": "alexandre-pantoja-000001",
+    "method": "Decision - Unanimous",
+    "round_num": 5,
+    "time_seconds": 300
+  },
+  {
+    "fight_id": "ufc-309-jones-vs-miocic_0",
+    "event_id": "ufc-309-jones-vs-miocic",
+    "fighter_a_id": "jon-jones-000003",
+    "fighter_b_id": "stipe-miocic-000004",
+    "winner_id": "jon-jones-000003",
+    "method": "TKO - Spinning Back Kick to Body",
+    "round_num": 3,
+    "time_seconds": 202
+  },
+  {
+    "fight_id": "ufc-308-topuria-vs-holloway_0",
+    "event_id": "ufc-308-topuria-vs-holloway",
+    "fighter_a_id": "ilia-topuria-000005",
+    "fighter_b_id": "max-holloway-000006",
+    "winner_id": "ilia-topuria-000005",
+    "method": "KO - Punches",
+    "round_num": 3,
+    "time_seconds": 96
+  }
+]

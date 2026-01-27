@@ -46,9 +46,11 @@ class Settings(BaseSettings):
     WIKIPEDIA_API_BASE: str = "https://en.wikipedia.org/api/rest_v1"
     UFC_STATS_BASE: str = "http://ufcstats.com"
     
-    class Config:
-        env_file = ".env"
-        case_sensitive = True
+    model_config = {
+        "env_file": ".env",
+        "case_sensitive": True,
+        "extra": "ignore"  # Ignore extra fields from .env
+    }
 
 
 @lru_cache()
