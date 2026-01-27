@@ -14,6 +14,23 @@ class Fighter:
     stance: Optional[str] = None
     wins: Optional[int] = None
     losses: Optional[int] = None
+    draws: Optional[int] = None
+
+    # Career statistics
+    record: Optional[str] = None  # "W-L-D" format
+    dob: Optional[str] = None
+
+    # Striking statistics
+    slpm: Optional[float] = None  # Significant Strikes Landed per Minute
+    str_acc: Optional[float] = None  # Significant Strike Accuracy (%)
+    sapm: Optional[float] = None  # Significant Strikes Absorbed per Minute
+    str_def: Optional[float] = None  # Significant Strike Defense (%)
+
+    # Grappling statistics
+    td_avg: Optional[float] = None  # Average Takedowns Landed per 15 minutes
+    td_acc: Optional[float] = None  # Takedown Accuracy (%)
+    td_def: Optional[float] = None  # Takedown Defense (%)
+    sub_avg: Optional[float] = None  # Average Submissions Attempted per 15 minutes
     
 @dataclass
 class Event:

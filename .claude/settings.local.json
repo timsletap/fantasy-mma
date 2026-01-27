@@ -1,0 +1,13 @@
+{
+  "permissions": {
+    "allow": [
+      "WebFetch(domain:ufcstats.com)",
+      "Bash(.venv/Scripts/python.exe:*)",
+      "Bash(python:*)",
+      "Bash(set PYTHONPATH=%CD%)",
+      "Bash(pip install:*)",
+      "Bash(wc:*)",
+      "Bash(find:*)"
+    ]
+  }
+}
