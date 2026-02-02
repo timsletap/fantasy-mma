@@ -45,7 +45,7 @@ faker==20.1.0
 # Security
 python-jose[cryptography]==3.3.0
 passlib[bcrypt]==1.7.4
-python-dotenv==1.0.0
+python-dotenv==1.2.1
 
 # Utilities
 email-validator==2.1.0
